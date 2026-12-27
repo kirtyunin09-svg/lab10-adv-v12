@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Производственная линия | Промисы (продвинутый уровень)</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1 class="container__title">Панель мониторинга производственной линии</h1>
+        <p class="container__subtitle">Вариант 12 — продвинутый уровень</p>
+
+        <section class="panel">
+            <h2 class="panel__title">1. Очередь запросов с ограничением параллелизма</h2>
+            <button class="btn" id="btn-queue">Загрузить 8 станков (лимит 3)</button>
+            <div class="output" id="output-queue"></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel__title">2. Отмена через AbortController</h2>
+            <button class="btn" id="btn-abort-start">Запустить долгий запрос</button>
+            <button class="btn btn--danger" id="btn-abort-cancel" disabled>Отменить</button>
+            <div class="output" id="output-abort"></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel__title">3. Retry с экспоненциальной задержкой</h2>
+            <button class="btn" id="btn-retry">Запросить нестабильный станок</button>
+            <div class="output" id="output-retry"></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel__title">4. Сравнение Promise.all и Promise.allSettled</h2>
+            <button class="btn" id="btn-compare">Сравнить на одном наборе</button>
+            <div class="output" id="output-compare"></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel__title">5. Последовательно vs параллельно (замер времени)</h2>
+            <button class="btn" id="btn-bench">Замерить разницу</button>
+            <div class="output" id="output-bench"></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel__title">6. Кэширование в Map с временем жизни (TTL)</h2>
+            <button class="btn" id="btn-cache">Загрузить с кэшем (TTL 5 с)</button>
+            <button class="btn" id="btn-cache-clear">Очистить кэш</button>
+            <div class="output" id="output-cache"></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel__title">7. Мягкая деградация при частичных ошибках</h2>
+            <button class="btn" id="btn-degrade">Загрузить линию (часть станков недоступна)</button>
+            <div class="output" id="output-degrade"></div>
+        </section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>
